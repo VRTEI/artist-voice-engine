@@ -1,0 +1,36 @@
+name: Build ARTIST VOICE ENGINE (VST3)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DAVE_BUILD_TESTS=ON
+
+      - name: Build plugin (Release)
+        run: cmake --build build --config Release --target ArtistVoiceEngine_VST3 --parallel
+
+      - name: Build and run DSP tests
+        run: |
+          cmake --build build --config Release --target ave_engine_test --parallel
+          build\Release\ave_engine_test.exe
+
+      - name: Collect VST3
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifact | Out-Null
+          $vst3 = Get-ChildItem -Path build -Recurse -Directory -Filter "*.vst3" | Select-Object -First 1
+          Copy-Item -Path $vst3.FullName -Destination artifact -Recurse
+          Get-ChildItem artifact -Recurse | Select-Object -First 20 FullName
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArtistVoiceEngine-VST3-Windows
+          path: artifact
