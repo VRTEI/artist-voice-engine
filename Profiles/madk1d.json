@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 1,
+  "id": "madk1d",
+  "name": "MADK1D",
+  "factory": true,
+  "description": "Первый профиль ARTIST VOICE ENGINE. Современный трэп/хип-хоп вокал с максимальным автотюном. Составлен по 4 референсам (полные миксы, не акапеллы), поэтому все значения — стартовые гипотезы с низкой уверенностью; доводи на слух.",
+  "references": [
+    {
+      "file": "din.wav",
+      "kind": "full mix",
+      "note": "Почти моно в полосе голоса (corr 0.97), сухой, самый тёмный; опорный для DINASTIYA (предположение)",
+      "analysis": {
+        "centroidHz": 254.163,
+        "crestDb": 4.396,
+        "durationS": 13.286,
+        "loudnessRangeDb": 5.676,
+        "low150Pct": 81.176,
+        "peakDb": -10.859,
+        "rmsDb": -15.256,
+        "sibP95": 0.925,
+        "vocalCorr": 0.967,
+        "vocalSideToMidDb": -17.69,
+        "tempoBpmApprox": 190.524
+      }
+    },
+    {
+      "file": "tol.wav",
+      "kind": "full mix",
+      "note": "Широкий вокал (corr 0.28), средняя яркость; опорный для TOLPY (предположение)",
+      "analysis": {
+        "centroidHz": 621.47,
+        "crestDb": 7.244,
+        "durationS": 41.143,
+        "loudnessRangeDb": 5.002,
+        "low150Pct": 69.192,
+        "peakDb": -12.473,
+        "rmsDb": -19.717,
+        "sibP95": 1.029,
+        "vocalCorr": 0.284,
+        "vocalSideToMidDb": -2.536,
+        "tempoBpmApprox": 162.771
+      }
+    },
+    {
+      "file": "zas.wav",
+      "kind": "full mix",
+      "note": "Средняя ширина (0.54), самые резкие «с» (p95 1.21) — нужен де-эссер; пресет не назначен",
+      "analysis": {
+        "centroidHz": 315.587,
+        "crestDb": 7.799,
+        "durationS": 48.0,
+        "loudnessRangeDb": 4.378,
+        "low150Pct": 81.178,
+        "peakDb": -14.324,
+        "rmsDb": -22.122,
+        "sibP95": 1.212,
+        "vocalCorr": 0.535,
+        "vocalSideToMidDb": -5.179,
+        "tempoBpmApprox": 68.0
+      }
+    },
+    {
+      "file": "tak_poh.wav",
+      "kind": "full mix",
+      "note": "Самый широкий и мягкий по «с» (p95 0.66), самый длинный хвост; опорный для SEXYSWAG (предположение)",
+      "analysis": {
+        "centroidHz": 576.892,
+        "crestDb": 9.195,
+        "durationS": 34.33,
+        "loudnessRangeDb": 3.215,
+        "low150Pct": 74.244,
+        "peakDb": -6.174,
+        "rmsDb": -15.37,
+        "sibP95": 0.661,
+        "vocalCorr": 0.309,
+        "vocalSideToMidDb": -2.774,
+        "tempoBpmApprox": 188.784
+      }
+    }
+  ],
+  "categories": [
+    "Main Vocal",
+    "Verse",
+    "Chorus",
+    "Adlibs",
+    "Doubles",
+    "Background Vocals",
+    "Experimental"
+  ],
+  "presets": [
+    {
+      "id": "tolpy",
+      "name": "TOLPY",
+      "category": "Main Vocal",
+      "description": "Широкий, плотный, яркий вокал с жёстким автотюном: дабл, ширина, ping-pong delay 1/8. Основа: tol.wav (низкая уверенность, референс — микс).",
+      "confidence": "low",
+      "inputGainDb": 0,
+      "outputGainDb": 0,
+      "chain": [
+        {
+          "type": "pitchCorrector",
+          "enabled": true,
+          "params": {
+            "strength": 1,
+            "retuneMs": 0,
+            "hysteresis": 0.1
+          },
+          "note": "Максимальный автотюн (по твоему описанию): мгновенная привязка к ноте. Тональность задаётся в плагине (Key/Scale)."
+        },
+        {
+          "type": "eq",
+          "enabled": true,
+          "params": {
+            "hpHz": 100,
+            "p1Hz": 300,
+            "p1Db": -2,
+            "p1Q": 1.2,
+            "p3Hz": 3500,
+            "p3Db": 2,
+            "p3Q": 0.9,
+            "hsHz": 9000,
+            "hsDb": 1.5
+          }
+        },
+        {
+          "type": "compressor",
+          "enabled": true,
+          "params": {
+            "thresholdDb": -22,
+            "ratio": 4,
+            "attackMs": 3,
+            "releaseMs": 70,
+            "kneeDb": 6,
+            "makeupDb": 4
+          }
+        },
+        {
+          "type": "deEsser",
+          "enabled": true,
+          "params": {
+            "freqHz": 6500,
+            "thresholdDb": -28,
+            "ratio": 4,
+            "rangeDb": 8
+          }
+        },
+        {
+          "type": "saturation",
+          "enabled": true,
+          "params": {
+            "driveDb": 6,
+            "type": 2,
+            "toneHz": 15000,
+            "mix": 0.6
+          }
+        },
+        {
+          "type": "doubler",
+          "enabled": true,
+          "params": {
+            "delayMs": 17,
+            "depthMs": 2.2,
+            "rateHz": 0.7,
+            "levelDb": -8,
+            "spread": 1
+          }
+        },
+        {
+          "type": "stereoWidth",
+          "enabled": true,
+          "params": {
+            "width": 1.3,
+            "bassMonoHz": 150
+          }
+        },
+        {
+          "type": "reverb",
+          "enabled": true,
+          "params": {
+            "decayS": 1.6,
+            "mix": 0.18,
+            "preDelayMs": 22,
+            "damping": 0.55,
+            "lowCutHz": 200,
+            "highCutHz": 9000
+          }
+        },
+        {
+          "type": "delay",
+          "enabled": true,
+          "params": {
+            "syncDiv": 2,
+            "pingPong": 1,
+            "feedback": 0.3,
+            "mix": 0.1,
+            "hpHz": 250,
+            "lpHz": 5500
+          }
+        },
+        {
+          "type": "limiter",
+          "enabled": true,
+          "params": {
+            "ceilingDb": -0.8
+          }
+        }
+      ],
+      "layers": [
+        {
+          "name": "Wide double",
+          "enabled": false,
+          "gainDb": -9,
+          "pan": 0,
+          "chain": [
+            {
+              "type": "pitchShifter",
+              "enabled": true,
+              "params": {
+                "cents": 8
+              }
+            },
+            {
+              "type": "doubler",
+              "enabled": true,
+              "params": {
+                "delayMs": 24,
+                "levelDb": -6
+              }
+            },
+            {
+              "type": "stereoWidth",
+              "enabled": true,
+              "params": {
+                "width": 1.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sexyswag",
+      "name": "SEXYSWAG",
+      "category": "Main Vocal",
+      "description": "Мягкий, тёмно-гладкий, широкий вокал с длинным хвостом и delay 1/8 с точкой. Основа: tak_poh.wav (предположение: уточни, какой файл к какому пресету).",
+      "confidence": "low",
+      "inputGainDb": 0,
+      "outputGainDb": 0,
+      "chain": [
+        {
+          "type": "pitchCorrector",
+          "enabled": true,
+          "params": {
+            "strength": 1,
+            "retuneMs": 0,
+            "hysteresis": 0.1
+          },
+          "note": "Максимальный автотюн (по твоему описанию): мгновенная привязка к ноте. Тональность задаётся в плагине (Key/Scale)."
+        },
+        {
+          "type": "eq",
+          "enabled": true,
+          "params": {
+            "hpHz": 90,
+            "p1Hz": 300,
+            "p1Db": -2.5,
+            "p3Hz": 3500,
+            "p3Db": 1,
+            "hsHz": 8000,
+            "hsDb": -0.5
+          }
+        },
+        {
+          "type": "compressor",
+          "enabled": true,
+          "params": {
+            "thresholdDb": -20,
+            "ratio": 3.5,
+            "attackMs": 6,
+            "releaseMs": 110,
+            "kneeDb": 8,
+            "makeupDb": 3
+          }
+        },
+        {
+          "type": "deEsser",
+          "enabled": true,
+          "params": {
+            "freqHz": 6500,
+            "thresholdDb": -30,
+            "ratio": 3,
+            "rangeDb": 4
+          }
+        },
+        {
+          "type": "saturation",
+          "enabled": true,
+          "params": {
+            "driveDb": 6,
+            "type": 1,
+            "toneHz": 12000,
+            "mix": 0.7
+          }
+        },
+        {
+          "type": "doubler",
+          "enabled": true,
+          "params": {
+            "delayMs": 20,
+            "depthMs": 3,
+            "rateHz": 0.5,
+            "levelDb": -7,
+            "spread": 1
+          }
+        },
+        {
+          "type": "stereoWidth",
+          "enabled": true,
+          "params": {
+            "width": 1.35,
+            "bassMonoHz": 140
+          }
+        },
+        {
+          "type": "reverb",
+          "enabled": true,
+          "params": {
+            "decayS": 2.0,
+            "mix": 0.24,
+            "preDelayMs": 25,
+            "damping": 0.65,
+            "lowCutHz": 180,
+            "highCutHz": 8500
+          }
+        },
+        {
+          "type": "delay",
+          "enabled": true,
+          "params": {
+            "syncDiv": 3,
+            "pingPong": 1,
+            "feedback": 0.35,
+            "mix": 0.12,
+            "hpHz": 250,
+            "lpHz": 5000
+          }
+        },
+        {
+          "type": "limiter",
+          "enabled": true,
+          "params": {
+            "ceilingDb": -0.8
+          }
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "dinastiya",
+      "name": "DINASTIYA",
+      "category": "Main Vocal",
+      "description": "Сухой, центральный, плотный вокал: сильная компрессия, мало пространства. Основа: din.wav (почти моно, самый тёмный).",
+      "confidence": "low",
+      "inputGainDb": 0,
+      "outputGainDb": 0,
+      "chain": [
+        {
+          "type": "pitchCorrector",
+          "enabled": true,
+          "params": {
+            "strength": 1,
+            "retuneMs": 0,
+            "hysteresis": 0.1
+          },
+          "note": "Максимальный автотюн (по твоему описанию): мгновенная привязка к ноте. Тональность задаётся в плагине (Key/Scale)."
+        },
+        {
+          "type": "eq",
+          "enabled": true,
+          "params": {
+            "hpHz": 110,
+            "p1Hz": 300,
+            "p1Db": -1.5,
+            "p3Hz": 3500,
+            "p3Db": 1.5,
+            "hsHz": 8000,
+            "hsDb": -1
+          }
+        },
+        {
+          "type": "compressor",
+          "enabled": true,
+          "params": {
+            "thresholdDb": -24,
+            "ratio": 6,
+            "attackMs": 2,
+            "releaseMs": 60,
+            "kneeDb": 4,
+            "makeupDb": 5
+          }
+        },
+        {
+          "type": "deEsser",
+          "enabled": true,
+          "params": {
+            "freqHz": 6500,
+            "thresholdDb": -28,
+            "ratio": 4,
+            "rangeDb": 6
+          }
+        },
+        {
+          "type": "saturation",
+          "enabled": true,
+          "params": {
+            "driveDb": 5,
+            "type": 0,
+            "toneHz": 14000,
+            "mix": 0.5
+          }
+        },
+        {
+          "type": "stereoWidth",
+          "enabled": true,
+          "params": {
+            "width": 1.0,
+            "bassMonoHz": 150
+          }
+        },
+        {
+          "type": "reverb",
+          "enabled": true,
+          "params": {
+            "decayS": 0.8,
+            "mix": 0.06,
+            "preDelayMs": 10,
+            "damping": 0.6,
+            "lowCutHz": 250,
+            "highCutHz": 8000
+          }
+        },
+        {
+          "type": "limiter",
+          "enabled": true,
+          "params": {
+            "ceilingDb": -0.8
+          }
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "custom",
+      "name": "CUSTOM",
+      "category": "Main Vocal",
+      "description": "Нейтральная основа по среднему четырёх референсов для своей настройки: автотюн, лёгкий EQ, компрессия, умеренное пространство.",
+      "confidence": "low",
+      "inputGainDb": 0,
+      "outputGainDb": 0,
+      "chain": [
+        {
+          "type": "pitchCorrector",
+          "enabled": true,
+          "params": {
+            "strength": 1,
+            "retuneMs": 0,
+            "hysteresis": 0.1
+          },
+          "note": "Максимальный автотюн (по твоему описанию): мгновенная привязка к ноте. Тональность задаётся в плагине (Key/Scale)."
+        },
+        {
+          "type": "eq",
+          "enabled": true,
+          "params": {
+            "hpHz": 90,
+            "p1Hz": 300,
+            "p1Db": -1,
+            "p3Hz": 3500,
+            "p3Db": 1,
+            "hsHz": 8500,
+            "hsDb": 0.5
+          }
+        },
+        {
+          "type": "compressor",
+          "enabled": true,
+          "params": {
+            "thresholdDb": -20,
+            "ratio": 3.5,
+            "attackMs": 4,
+            "releaseMs": 80,
+            "kneeDb": 6,
+            "makeupDb": 3
+          }
+        },
+        {
+          "type": "deEsser",
+          "enabled": true,
+          "params": {
+            "freqHz": 6500,
+            "thresholdDb": -28,
+            "ratio": 4,
+            "rangeDb": 6
+          }
+        },
+        {
+          "type": "saturation",
+          "enabled": true,
+          "params": {
+            "driveDb": 4,
+            "type": 0,
+            "toneHz": 14000,
+            "mix": 0.5
+          }
+        },
+        {
+          "type": "doubler",
+          "enabled": false,
+          "params": {
+            "levelDb": -10
+          }
+        },
+        {
+          "type": "stereoWidth",
+          "enabled": true,
+          "params": {
+            "width": 1.1,
+            "bassMonoHz": 140
+          }
+        },
+        {
+          "type": "reverb",
+          "enabled": true,
+          "params": {
+            "decayS": 1.3,
+            "mix": 0.12
+          }
+        },
+        {
+          "type": "delay",
+          "enabled": false,
+          "params": {
+            "syncDiv": 2,
+            "mix": 0.08
+          }
+        },
+        {
+          "type": "limiter",
+          "enabled": true,
+          "params": {
+            "ceilingDb": -0.8
+          }
+        }
+      ],
+      "layers": []
+    }
+  ]
+}
