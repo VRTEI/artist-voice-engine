@@ -183,7 +183,7 @@ bool AVEProcessor::addPresetFromCurrent(const std::string& name, const std::stri
     auto* p = currentProfile();
     if (!p) return false;
     ave::PresetSpec ns = spec_; ns.name = name; ns.category = category;
-    std::string base = slugify(String(name)).toStdString(), id = base; int k = 2;
+    std::string base = ave::slugify(String(name)).toStdString(), id = base; int k = 2;
     while (p->findPreset(id)) id = base + "-" + std::to_string(k++);
     ns.id = id; p->presets.push_back(ns);
     if (std::find(p->categories.begin(), p->categories.end(), category) == p->categories.end()) p->categories.push_back(category);
